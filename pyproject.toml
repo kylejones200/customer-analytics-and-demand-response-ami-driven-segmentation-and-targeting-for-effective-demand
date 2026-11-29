@@ -1,15 +1,49 @@
 [project]
 name = "customer-analytics-and-demand-response"
 version = "0.1.0"
-description = "Companion code for Medium article: customer analytics and demand response (AMI-driven segmentation)"
+description = "Companion code for the Medium article 'Customer Analytics and Demand Response': K-means segmentation of smart meter load profiles for demand response targeting."
+readme = "README.md"
 requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kyle Jones" }]
 dependencies = [
     "matplotlib>=3.8",
     "numpy>=1.26",
-    "pandas>=2.0",
-    "scikit-learn>=1.3",
+    "pandas>=2.2",
+    "scikit-learn>=1.4",
+]
+
+[project.scripts]
+demand-response = "demand_response.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+# The article's code block also imports tslearn (unused); install with `uv sync --group article`.
+article = [
     "tslearn>=0.6",
 ]
 
-[tool.uv]
-package = false
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/demand_response"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["article.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "PLR2004", "T201"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "T201"]
+".pre-commit/**" = ["PLR2004"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
