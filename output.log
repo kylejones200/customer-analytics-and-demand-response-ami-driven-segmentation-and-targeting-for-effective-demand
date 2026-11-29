@@ -1,0 +1,10 @@
+SIMULATED: synthetic smart meter data from the article's generator (seed 42); no real AMI readings.
+Smart meter data: 200 customers x 336 hourly readings (generated locally)
+Segments (K-means on standardised average daily profiles):
+  Cluster 1 (index 0): 71 customers, mean load 0.700 kWh, peak 1.033 kWh at hour 19
+  Cluster 2 (index 1): 68 customers, mean load 0.944 kWh, peak 1.274 kWh at hour 19
+  Cluster 3 (index 2): 61 customers, mean load 0.486 kWh, peak 0.816 kWh at hour 19
+Identified 61 customers for DR targeting.
+  (article rule: cluster index 2, legend 'Cluster 3')
+Highest mean-load cluster: index 1 ('Cluster 2'), 68 customers
+Figure: figures/dr_clusters.png
